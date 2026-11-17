@@ -30,3 +30,9 @@ def load_flows(client, connection):
     rows = collection.find({"connection": connection}, {"_id": 0})
     return pd.DataFrame(list(rows), columns=["connection", "direction", "time", "quantity"])
 
+
+#stored weather of one area and year
+#none when it is not stored
+def load_weather(client, area, year):
+    collection = client["ind320"]["weather"]
+    return collection.find_one({"_id": f"{area}_{year}"})
