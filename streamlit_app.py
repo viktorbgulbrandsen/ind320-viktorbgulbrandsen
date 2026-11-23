@@ -26,7 +26,7 @@ pages = [
     st.Page(str(PART2 / "views/2_table.py"), title="Data table"),
     st.Page(str(PART2 / "views/3_plot.py"), title="Plot"),
     st.Page(str(PART3 / "views/6_decomposition.py"), title="Fill level decomposition"),
-    st.Page(str(PART3 / "views/7_outliers.py"), title="Weather outliers"),
+    st.Page("src/app/pages/weather_outliers.py", title="Weather outliers"),
     st.Page(str(PART2 / "views/4_flows.py"), title="Cross-border flows"),
     st.Page("src/app/pages/weather_correlation.py", title="Weather and fill level"),
 ]
