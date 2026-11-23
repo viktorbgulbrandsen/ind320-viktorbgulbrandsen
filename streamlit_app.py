@@ -18,18 +18,25 @@ sys.path.insert(0, str(PART3))
 #set once before the navigation
 st.set_page_config(layout="wide")
 
-#one flat menu
-#the reservoir pages come first then weather then the power flows
-pages = [
-    st.Page(str(PART2 / "views/1_home.py"), title="Home"),
-    st.Page(str(PART2 / "views/5_latest_week.py"), title="Latest week"),
-    st.Page(str(PART2 / "views/2_table.py"), title="Data table"),
-    st.Page(str(PART2 / "views/3_plot.py"), title="Plot"),
-    st.Page(str(PART3 / "views/6_decomposition.py"), title="Fill level decomposition"),
-    st.Page("src/app/pages/weather_outliers.py", title="Weather outliers"),
-    st.Page(str(PART2 / "views/4_flows.py"), title="Cross-border flows"),
-    st.Page("src/app/pages/weather_correlation.py", title="Weather and fill level"),
-]
+#home on top then three groups by kind of task
+pages = {
+    "": [
+        st.Page("src/app/pages/home.py", title="Home"),
+    ],
+    "Explore": [
+        st.Page(str(PART2 / "views/5_latest_week.py"), title="Latest week"),
+        st.Page(str(PART2 / "views/2_table.py"), title="Data table"),
+        st.Page(str(PART2 / "views/3_plot.py"), title="Plot"),
+        st.Page(str(PART2 / "views/4_flows.py"), title="Cross-border flows"),
+    ],
+    "Outliers": [
+        st.Page(str(PART3 / "views/6_decomposition.py"), title="Fill level decomposition"),
+        st.Page("src/app/pages/weather_outliers.py", title="Weather outliers"),
+    ],
+    "Predict": [
+        st.Page("src/app/pages/weather_correlation.py", title="Weather and fill level"),
+    ],
+}
 
 menu = st.navigation(pages)
 menu.run()
