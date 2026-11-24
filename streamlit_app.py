@@ -24,7 +24,7 @@ pages = {
         st.Page("src/app/pages/home.py", title="Home"),
     ],
     "Explore": [
-        st.Page(str(PART2 / "views/5_latest_week.py"), title="Latest week"),
+        st.Page("src/app/pages/latest_week.py", title="Latest week"),
         st.Page(str(PART2 / "views/2_table.py"), title="Data table"),
         st.Page(str(PART2 / "views/3_plot.py"), title="Plot"),
         st.Page(str(PART2 / "views/4_flows.py"), title="Cross-border flows"),
