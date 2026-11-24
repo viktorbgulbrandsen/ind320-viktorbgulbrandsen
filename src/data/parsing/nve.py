@@ -15,12 +15,12 @@ NVE_AREAS = {
 
 
 #rows from nve : one number per bindings
-def parse_reservoirs(rows):
+def parse_reservoirs(rows, field="fyllingsgrad"):
     fill = {}
     for row in rows:
         area = NVE_AREAS[row["omrType"], row["omrnr"]]
         bindings = Bindings(area, row["iso_aar"], row["iso_uke"])
         if bindings in fill:
             raise ValueError(f"{bindings} comes twice")
-        fill[bindings] = row["fyllingsgrad"]
+        fill[bindings] = row[field]
     return fill
