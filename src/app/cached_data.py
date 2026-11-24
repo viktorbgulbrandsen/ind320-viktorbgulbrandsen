@@ -17,8 +17,14 @@ def connect():
 
 #nve publishes once a week so an hour old is fresh
 @st.cache_data(ttl=3600, show_spinner="Fetching fill levels from NVE")
-def get_fill():
-    return parse_reservoirs(fetch_reservoirs())
+def get_reservoir_rows():
+    return fetch_reservoirs()
+
+
+#one fetch serves all five numbers
+@st.cache_data(ttl=3600)
+def get_fill(field="fyllingsgrad"):
+    return parse_reservoirs(get_reservoir_rows(), field)
 
 
 @st.cache_data(ttl=3600, show_spinner="Fetching exchange rates from Norges Bank")
