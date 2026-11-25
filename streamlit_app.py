@@ -26,7 +26,7 @@ pages = {
     "Explore": [
         st.Page("src/app/pages/latest_week.py", title="Latest week"),
         st.Page("src/app/pages/reservoir_data.py", title="Reservoir data"),
-        st.Page(str(PART2 / "views/4_flows.py"), title="Cross-border flows"),
+        st.Page("src/app/pages/cross_border_flows.py", title="Cross-border electricity flows"),
     ],
     "Outliers": [
         st.Page(str(PART3 / "views/6_decomposition.py"), title="Fill level decomposition"),
