@@ -29,7 +29,7 @@ pages = {
         st.Page("src/app/pages/cross_border_flows.py", title="Cross-border electricity flows"),
     ],
     "Outliers": [
-        st.Page(str(PART3 / "views/6_decomposition.py"), title="Fill level decomposition"),
+        st.Page("src/app/pages/time_series_decomposition.py", title="Time series decomposition"),
         st.Page("src/app/pages/weather_outliers.py", title="Weather outliers"),
     ],
     "Predict": [
