@@ -11,7 +11,21 @@ from src.methods.outliers.statistical_process_control import remove_slow, spc_li
 VARIABLES = {"Temperature (°C)": "temperature_2m", "Precipitation (mm)": "precipitation"}
 
 st.title("Weather outliers")
-st.write("This page shows outliers in the hourly weather of one area in 2024.")
+st.write("This page shows outliers in the weather model ERA5, hour by hour for 2024. ERA5 is "
+         "the stored solution of a set of PDEs for the atmosphere, giving temperature, "
+         "precipitation and other weather for every hour and every square of a grid over the "
+         "globe. To construct the weather series of an area, we read that solution at 50 random "
+         "points inside the area through the Open-Meteo archive API and compute the mean for "
+         "each hour, which then goes into two methods.")
+st.write("The first method is statistical process control (SPC). It removes the slow part of the "
+         "series with a discrete cosine transform through dct in the module scipy, and marks the "
+         "hours that lie outside limits set by the median and the median absolute deviation. The "
+         "second method is the local outlier factor (LOF) through scikit-learn's "
+         "LocalOutlierFactor. It is a nearest-neighbour method, for each point computing its 20 "
+         "nearest neighbours and marking those whose local density deviates most from that of "
+         "their neighbours.")
+st.write("Select a kind of area, an area and a weather variable. The first tab will now show the "
+         "hours outside the SPC limits, and the second tab the hours LOF marks.")
 
 kinds = list(KINDS)
 kind = st.radio("Kind of area", kinds, horizontal=True)
