@@ -1,7 +1,7 @@
 import streamlit as st
 from plotly.subplots import make_subplots
 
-from src.app.area_names import KINDS
+from src.app.area_selector import choose_area
 from src.app.cached_data import get_fill
 from src.app.theme import BLUE, SCALE
 from src.data.bind import bind
@@ -22,10 +22,7 @@ st.write("The second method is a spectrogram. It uses the short-time Fourier tra
 st.write("Select a kind of area and an area. The first tab will now show the three parts from "
          "STL, and the second tab the spectrogram.")
 
-kinds = list(KINDS)
-kind = st.radio("Kind of area", kinds, horizontal=True)
-names = KINDS[kind]
-area = st.radio("Area", list(names), horizontal=True, format_func=names.get)
+area = choose_area()
 
 #one weekly series for the chosen area in percent
 series = bind(area, {"fill": get_fill()})["fill"] * 100

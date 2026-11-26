@@ -2,7 +2,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from src.app.area_names import KINDS
+from src.app.area_selector import choose_area
 from src.app.cached_data import get_weather_hours
 from src.app.theme import RED
 from src.methods.outliers.local_outlier_factor import lof_anomalies
@@ -28,10 +28,7 @@ st.write("The first method is statistical process control (SPC). It removes the 
 st.write("Select a kind of area, an area and a weather variable. The first tab will now show the "
          "hours outside the SPC limits, and the second tab the hours LOF marks.")
 
-kinds = list(KINDS)
-kind = st.radio("Kind of area", kinds, horizontal=True)
-names = KINDS[kind]
-area = st.radio("Area", list(names), horizontal=True, format_func=names.get)
+area = choose_area()
 name = st.radio("Weather variable", list(VARIABLES), horizontal=True)
 series = get_weather_hours(area, 2024, VARIABLES[name])
 

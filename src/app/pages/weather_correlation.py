@@ -1,7 +1,7 @@
 import streamlit as st
 from plotly.subplots import make_subplots
 
-from src.app.area_names import KINDS
+from src.app.area_selector import choose_area
 from src.app.cached_data import get_fill, get_weather
 from src.app.theme import BLUE, RED, SOFT_BLUE
 from src.data.bind import bind
@@ -29,10 +29,7 @@ st.write("First select an area type and its area, a weather variable and adjust 
          "and time lag. The upper panel shows weather variable and fill levels on the same "
          "standardized axes. The lower panel shows their rolling correlation.")
 
-kinds = list(KINDS)
-kind = st.radio("Kind of area", kinds, horizontal=True)
-names = KINDS[kind]
-area = st.radio("Area", list(names), horizontal=True, format_func=names.get)
+area = choose_area()
 name = st.radio("Weather variable", list(VARIABLES), horizontal=True)
 
 left, right = st.columns(2)
