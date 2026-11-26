@@ -3,6 +3,7 @@ from plotly.subplots import make_subplots
 
 from src.app.area_names import KINDS
 from src.app.cached_data import get_fill
+from src.app.theme import BLUE, SCALE
 from src.data.bind import bind
 from src.methods.decompose.seasonal_trend_decomposition import stl_parts
 from src.methods.decompose.spectrogram import spectrogram
@@ -45,7 +46,7 @@ with stl_tab:
     fig = make_subplots(rows=4, cols=1, shared_xaxes=True, vertical_spacing=0.06,
                         subplot_titles=titles)
     for row in range(4):
-        fig.add_scatter(x=series.index, y=parts[row], line_color="#1f6f8b", row=row + 1, col=1)
+        fig.add_scatter(x=series.index, y=parts[row], line_color=BLUE, row=row + 1, col=1)
     fig.update_xaxes(title_text="Week ending", row=4, col=1)
     fig.update_layout(height=800, showlegend=False)
     st.plotly_chart(fig, key="stl")
@@ -61,9 +62,9 @@ with spectrogram_tab:
     frequency, centres, amplitude = spectrogram(series, window_length, overlap)
 
     fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.35, 0.65])
-    fig.add_scatter(x=series.index, y=series, line_color="#1f6f8b", row=1, col=1)
+    fig.add_scatter(x=series.index, y=series, line_color=BLUE, row=1, col=1)
     colorbar = dict(title="Amplitude", len=0.65, y=0, yanchor="bottom")
-    fig.add_heatmap(x=centres, y=frequency, z=amplitude, colorscale="Blues", colorbar=colorbar,
+    fig.add_heatmap(x=centres, y=frequency, z=amplitude, colorscale=SCALE, colorbar=colorbar,
                     row=2, col=1)
     fig.update_yaxes(title_text="Fill level (%)", row=1, col=1)
     #above 6 cycles per year the reservoirs show nothing

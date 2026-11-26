@@ -3,6 +3,7 @@ from plotly.subplots import make_subplots
 
 from src.app.area_names import KINDS
 from src.app.cached_data import get_fill, get_weather
+from src.app.theme import BLUE, RED, SOFT_BLUE
 from src.data.bind import bind
 from src.methods.regression.sliding_window_correlation import sliding_correlation
 
@@ -62,10 +63,10 @@ bottom = min(weather_scaled.min(), fill_scaled.min()) - 0.3
 fig.add_scatter(x=table.index, y=[bottom] * len(table), line_width=0, showlegend=False,
                 hoverinfo="skip", row=1, col=1)
 #the real value is shown when a point is hovered
-fig.add_scatter(x=table.index, y=fill_scaled, name="Fill level (%)", line_color="#1f6f8b",
-                fill="tonexty", fillcolor="rgba(31, 111, 139, 0.12)", customdata=fill,
+fig.add_scatter(x=table.index, y=fill_scaled, name="Fill level (%)", line_color=BLUE,
+                fill="tonexty", fillcolor=SOFT_BLUE, customdata=fill,
                 hovertemplate="%{customdata:.1f}", row=1, col=1)
-fig.add_scatter(x=table.index, y=weather_scaled, name=weather_name, line_color="#d1495b",
+fig.add_scatter(x=table.index, y=weather_scaled, name=weather_name, line_color=RED,
                 line_width=1.5, customdata=weather, hovertemplate="%{customdata:.1f}", row=1,
                 col=1)
 fig.add_scatter(x=swc.index, y=swc, name="Correlation", line_color="black", showlegend=False,

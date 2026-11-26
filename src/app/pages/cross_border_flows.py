@@ -2,6 +2,7 @@ import plotly.express as px
 import streamlit as st
 
 from src.app.cached_data import get_connections, get_flows
+from src.app.theme import BLUE, ORANGE
 
 #the two ends of each connection written out
 NAMES = {
@@ -16,7 +17,7 @@ NAMES = {
     "NO4-SE2": "NO4-SE2 · North Norway and Sweden",
 }
 
-COLORS = {"export": "#e07a1f", "import": "#1f6f8b"}
+COLORS = {"export": ORANGE, "import": BLUE}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 

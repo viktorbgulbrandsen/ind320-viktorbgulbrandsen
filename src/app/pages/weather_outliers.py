@@ -4,6 +4,7 @@ import streamlit as st
 
 from src.app.area_names import KINDS
 from src.app.cached_data import get_weather_hours
+from src.app.theme import RED
 from src.methods.outliers.local_outlier_factor import lof_anomalies
 from src.methods.outliers.statistical_process_control import remove_slow, spc_limits
 
@@ -52,7 +53,7 @@ with spc_tab:
     fig = go.Figure()
     fig.add_scatter(x=series.index, y=series, name=name)
     fig.add_scatter(x=series.index[outlier], y=series[outlier], name="Outliers", mode="markers",
-                    marker_color="#d1495b", marker_size=4)
+                    marker_color=RED, marker_size=4)
     fig.add_scatter(x=series.index, y=slow + high, name="Upper SPC limit", line_color="black",
                     line_dash="dash")
     fig.add_scatter(x=series.index, y=slow + low, name="Lower SPC limit", line_color="black",
@@ -76,7 +77,7 @@ with lof_tab:
     fig = go.Figure()
     fig.add_scatter(x=series.index, y=series, name=name)
     fig.add_scatter(x=series.index[flagged], y=series[flagged], name="LOF anomalies",
-                    mode="markers", marker_color="#d1495b")
+                    mode="markers", marker_color=RED)
     fig.update_layout(xaxis_title="Time", yaxis_title=name)
     st.plotly_chart(fig, key="lof")
 
