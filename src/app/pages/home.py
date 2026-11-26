@@ -29,5 +29,7 @@ st.markdown(
 st.markdown("**Predict** is the data put together, to say something about the weeks ahead.")
 st.markdown(
     "- **Weather and fill level** shows how closely a weather variable and the fill level move "
-    "together through the year."
+    "together through the year.\n"
+    "- **Fill level forecast** shows a forecast of the fill level for the weeks ahead, made with "
+    "SNARIMAX from river, next to what happened where that is known."
 )

@@ -34,6 +34,7 @@ pages = {
     ],
     "Predict": [
         st.Page("src/app/pages/weather_correlation.py", title="Weather and fill level"),
+        st.Page("src/app/pages/fill_level_forecast.py", title="Fill level forecast"),
     ],
 }
 
