@@ -27,6 +27,7 @@ pages = {
         st.Page("src/app/pages/latest_week.py", title="Latest week"),
         st.Page("src/app/pages/reservoir_data.py", title="Reservoir data"),
         st.Page("src/app/pages/cross_border_flows.py", title="Cross-border electricity flows"),
+        st.Page("src/app/pages/area_map.py", title="Area map"),
     ],
     "Outliers": [
         st.Page("src/app/pages/time_series_decomposition.py", title="Time series decomposition"),

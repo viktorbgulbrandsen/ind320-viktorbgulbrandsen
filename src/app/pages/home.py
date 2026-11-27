@@ -14,7 +14,9 @@ st.markdown(
     "over time and as a table.\n"
     "- **Cross-border electricity flows** shows the electricity going in and out of Norway on "
     "one connection, as given by the European Network of Transmission System Operators for "
-    "Electricity (ENTSO-E)."
+    "Electricity (ENTSO-E).\n"
+    "- **Area map** shows the areas on a map, coloured by the fill level or the weather of one "
+    "week. A click on an area picks it for the other pages."
 )
 
 st.markdown("**Outliers** is the data taken apart, to see what is regular and what stands out.")
