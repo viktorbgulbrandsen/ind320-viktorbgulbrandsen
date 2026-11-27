@@ -1,2 +1,12 @@
 [theme]
 base = "light"
+primaryColor = "#1f6f8b"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eaf2f6"
+textColor = "#1b2a33"
+font = "sans serif"
+chartCategoricalColors = ["#1f6f8b", "#e07a1f", "#4c9a6a", "#8e5ea2", "#c8a415", "#d1495b", "#5b7083", "#2a9d8f"]
+chartSequentialColors = ["#e8f1f5", "#c3dde8", "#9cc6d9", "#74aecb", "#4d97bb", "#2f7fa6", "#1f6f8b", "#165a73", "#0f455a", "#093142"]
+
+[theme.sidebar]
+backgroundColor = "#dde9ef"
