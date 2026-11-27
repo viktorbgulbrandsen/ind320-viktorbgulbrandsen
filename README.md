@@ -1,28 +1,50 @@
 # IND320 dashboard
 
+Live app: https://ind320-viktorbgulbrandsen.streamlit.app/
+
 Project work for IND320 Data to Decision at NMBU.
 
-The work comes in four parts that build on each other. Each part has its own folder, so it is clear what belongs to which hand-in. The app is one app, and every part adds pages to it.
+The work comes in four parts that build on each other. From part 4 on the code is in one folder, 'src/', ordered more strictly by what it does and not which part it came from.
 
-- 'project1/': part 1, a Streamlit app for Norwegian reservoir filling data, read from a CSV.
-- 'project2/': part 2, the same data from the NVE API, cross-border power flows from ENTSO-E through Cassandra, Spark and MongoDB, and the app on top of that.
-- 'project3/': part 3, weather from the open-meteo API for the reservoir areas, and four looks at data quality: outliers by SPC, anomalies by LOF, STL and a spectrogram.
+## File tree
 
-Each folder has its own README.
+```
+src/
+    data/            fetches from the NVE, Norges Bank, ENTSO-E and open-meteo APIs,
+                     reads from MongoDB, and parses every source into one shared field
+        apis/        one file per API
+        db/          MongoDB
+        parsing/     one parser per source
+        bindings.py  the shared field, an area and a week
+        bind.py      the sources side by side in one table
+    methods/         outliers, decomposition and regression
+    app/             the pages and what they share
+        pages/       one file per page
+notebooks/           one notebook per part
+streamlit_app.py     the menu of the app
+```
 
-## Setup
-The project uses [uv](https://docs.astral.sh/uv/).
+## Pages
+
+- Home
+- Explore: Latest week, Reservoir data, Cross-border electricity flows, Area map
+- Outliers: Time series decomposition, Weather outliers
+- Predict: Weather and fill level, Fill level forecast
+
+## Set up
+
+This project uses [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
 ```
 
-This installs the app packages and Jupyter for the notebooks. Spark, the Cassandra driver and geopandas are in the dev group, they are only needed for the notebooks. Python 3.12, since Spark does not run on 3.14.
+This installs what the app needs, among them streamlit, pandas, plotly, pymongo, scipy, statsmodels, scikit-learn and river, and Jupyter for the notebooks. Python 3.12.
 
-## Run the app
+## Serve the app
 
 ```bash
 uv run streamlit run streamlit_app.py
 ```
 
-The live app at streamlit.app runs the same 'streamlit_app.py' at the root. It collects the pages from 'project2/views/' and 'project3/views/' in one menu. The link has to stay the same through all four parts, and streamlit.app only looks for the file at the root. Each 'projectN/requirements.txt' holds only the packages the app itself needs.
+The live app at streamlit.app runs the same 'streamlit_app.py' at the root.
