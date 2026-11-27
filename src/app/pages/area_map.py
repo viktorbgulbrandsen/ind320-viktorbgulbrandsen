@@ -86,7 +86,10 @@ for feature in shapes["features"]:
 picked = [feature for feature in shapes["features"] if feature["id"] == st.session_state["area"]]
 outline = {"type": "FeatureCollection", "features": picked}
 
-areas = pdk.Layer("GeoJsonLayer", shapes, id="areas", pickable=True, stroked=True, filled=True,
+#a new layer name after each click so streamlit forgets its own selection
+st.session_state.setdefault("clicks", 0)
+layer = f"areas {st.session_state['clicks']}"
+areas = pdk.Layer("GeoJsonLayer", shapes, id=layer, pickable=True, stroked=True, filled=True,
                   get_fill_color="properties.fill", get_line_color=[9, 49, 66],
                   line_width_min_pixels=1, line_width_max_pixels=1, auto_highlight=True)
 orange = [int(ORANGE[1:3], 16), int(ORANGE[3:5], 16), int(ORANGE[5:7], 16)]
@@ -100,9 +103,10 @@ event = st.pydeck_chart(deck, height=600, key="map", on_select="rerun",
                         selection_mode="single-object")
 
 #a click on a shape picks that area for every page
-clicked = event.selection.objects.get("areas", [])
-if clicked and clicked[0]["properties"]["area"] != st.session_state["area"]:
+clicked = event.selection.objects.get(layer, [])
+if clicked:
     st.session_state["area"] = clicked[0]["properties"]["area"]
+    st.session_state["clicks"] += 1
     st.rerun()
 
 if st.session_state["area"] in names:
