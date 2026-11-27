@@ -1,9 +1,0 @@
-streamlit
-pandas
-plotly
-requests
-pymongo
-python-dotenv
-scipy
-statsmodels
-scikit-learn
