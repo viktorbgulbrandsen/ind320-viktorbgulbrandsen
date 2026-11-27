@@ -15,7 +15,8 @@ def get_client():
         import streamlit as st
 
         uri = st.secrets["mongo"]["uri"]
-    return MongoClient(uri)
+    #give up after five seconds when the database does not answer
+    return MongoClient(uri, serverSelectionTimeoutMS=5000, connectTimeoutMS=5000)
 
 
 #names of the connections in the collection
