@@ -28,7 +28,8 @@ def list_connections(client):
 def load_flows(client, connection):
     collection = client["ind320"]["flows"]
     rows = collection.find({"connection": connection}, {"_id": 0})
-    return pd.DataFrame(list(rows), columns=["connection", "direction", "time", "quantity"])
+    columns = ["connection", "direction", "time", "quantity", "step_minutes"]
+    return pd.DataFrame(list(rows), columns=columns)
 
 
 #stored weather of one area and year
