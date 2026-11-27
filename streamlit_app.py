@@ -1,18 +1,6 @@
-import sys
-from pathlib import Path
-
 import streamlit as st
 
 #streamlit.app runs this file so it has to stay at the root
-#part 2 and part 3 both live in the app
-PART2 = Path(__file__).parent / "project2"
-PART3 = Path(__file__).parent / "project3"
-
-#project3 goes first
-#its utils package also reaches the files of project2/utils
-#so utils.nve and utils.mongo and utils.quality all import
-sys.path.insert(0, str(PART2))
-sys.path.insert(0, str(PART3))
 
 #wide layout for every page
 #set once before the navigation
