@@ -25,7 +25,9 @@ st.markdown(
     "and remainder with STL from statsmodels, and as a spectrogram with the short-time Fourier "
     "transform from scipy.\n"
     "- **Weather outliers** shows the hourly temperature or precipitation of one area in 2024 "
-    "and marks the hours that stand out, as given by ERA5 from Open-Meteo."
+    "and marks the hours that stand out, as given by ERA5 from Open-Meteo.\n"
+    "\nWeather is fetched from Open-Meteo. When Open-Meteo does not answer, the pages use a copy "
+    "of the same weather stored in MongoDB and say so under the plot."
 )
 
 st.markdown("**Predict** is the data put together, to say something about the weeks ahead.")

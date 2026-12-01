@@ -2,7 +2,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.app.area_selector import choose_area
-from src.app.cached_data import get_fill, get_rates, get_weather
+from src.app.cached_data import get_fill, get_rates, get_weather, show_weather_source
 from src.app.theme import BLUE, RED
 from src.data.bind import bind
 from src.methods.regression.forecast import forecast_fill
@@ -40,6 +40,8 @@ if "Precipitation (2024 only)" in picked:
     sources["rain"] = get_weather(area, 2024, "precipitation")
 if "Temperature (2024 only)" in picked:
     sources["temperature"] = get_weather(area, 2024, "temperature_2m")
+if "rain" in sources or "temperature" in sources:
+    show_weather_source([area], 2024)
 table = bind(area, sources).dropna()
 
 #the week is kept in the session so it is the same as on the map

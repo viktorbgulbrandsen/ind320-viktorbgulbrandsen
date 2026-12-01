@@ -22,7 +22,8 @@ def fetch_weather(points, start, end, variables):
         "timeformat": "unixtime",
         "wind_speed_unit": "ms",
     }
-    response = requests.get(API, params=params)
+    #a slow answer counts as no answer
+    response = requests.get(API, params=params, timeout=30)
     response.raise_for_status()
 
     #one point gives a dict and several give a list

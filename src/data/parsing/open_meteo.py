@@ -7,6 +7,17 @@ from src.data.bindings import Bindings
 SUMMED = ["precipitation"]
 
 
+#the mean over the points for every hour
+#the same shape as the stored document
+def area_document(answers, region, variables):
+    time = pd.to_datetime(answers[0]["hourly"]["time"], unit="s")
+    document = {"region": region, "time": list(time.to_pydatetime())}
+    for variable in variables:
+        rows = [answer["hourly"][variable] for answer in answers]
+        document[variable] = pd.DataFrame(rows).mean().tolist()
+    return document
+
+
 #stored weather of one area and one variable : one number per bindings
 def parse_weather(document, variable):
     #mongodb gives utc without label

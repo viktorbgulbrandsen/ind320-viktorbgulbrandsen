@@ -3,7 +3,7 @@ import pydeck as pdk
 import streamlit as st
 
 from src.app.area_names import KINDS
-from src.app.cached_data import get_fill, get_weather
+from src.app.cached_data import get_fill, get_weather, show_weather_source
 from src.app.theme import ORANGE, SCALE
 from src.data.bindings import Bindings
 from src.data.parsing.area_shapes import area_shapes
@@ -53,6 +53,8 @@ for area in names:
         values[area] = get_weather(area, 2024, WEATHER[number])
     else:
         values[area] = get_fill()
+if number in WEATHER:
+    show_weather_source(list(names), 2024)
 
 #the weeks every area has a number for
 weeks = []

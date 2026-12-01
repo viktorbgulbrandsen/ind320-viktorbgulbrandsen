@@ -3,7 +3,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.app.area_selector import choose_area
-from src.app.cached_data import get_weather_hours
+from src.app.cached_data import get_weather_hours, show_weather_source
 from src.app.theme import RED
 from src.methods.outliers.local_outlier_factor import lof_anomalies
 from src.methods.outliers.statistical_process_control import remove_slow, spc_limits
@@ -31,6 +31,7 @@ st.write("Select a kind of area, an area and a weather variable. The first tab w
 area = choose_area()
 name = st.radio("Weather variable", list(VARIABLES), horizontal=True)
 series = get_weather_hours(area, 2024, VARIABLES[name])
+show_weather_source([area], 2024)
 
 spc_tab, lof_tab = st.tabs(["Outliers (SPC)", "Anomalies (LOF)"])
 

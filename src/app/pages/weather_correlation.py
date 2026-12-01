@@ -2,7 +2,7 @@ import streamlit as st
 from plotly.subplots import make_subplots
 
 from src.app.area_selector import choose_area
-from src.app.cached_data import get_fill, get_weather
+from src.app.cached_data import get_fill, get_weather, show_weather_source
 from src.app.theme import BLUE, RED, SOFT_BLUE
 from src.data.bind import bind
 from src.methods.regression.sliding_window_correlation import sliding_correlation
@@ -38,6 +38,7 @@ lag = right.slider("Time lag (weeks)", 0, 12, 0)
 
 #weather is stored for 2024 so the table is that year
 sources = {"fill": get_fill(), "weather": get_weather(area, 2024, VARIABLES[name])}
+show_weather_source([area], 2024)
 table = bind(area, sources).dropna()
 swc = sliding_correlation(table["weather"], table["fill"], window, lag)
 
